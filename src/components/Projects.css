@@ -1,0 +1,229 @@
+.project {
+  padding: clamp(24px, 3vw, 40px);
+  margin-top: 48px;
+}
+
+/* --- RKS flagship: description first, full images below --- */
+.project--flagship {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.project__images {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project__hero-shot {
+  background: #0c0a08;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+}
+
+.project__hero-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 300ms ease;
+}
+
+.project__hero-shot:hover img {
+  transform: scale(1.015);
+}
+
+/* --- Gharwaas: side-by-side --- */
+.project--gharwaas {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.project__gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-content: start;
+}
+
+.project__shot {
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+.project__shot--square {
+  aspect-ratio: 1 / 1;
+  background: #f4efe3;
+}
+
+.project__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.project__shot--square img {
+  object-fit: contain;
+}
+
+.project__shot:hover img {
+  transform: scale(1.05);
+}
+
+.project__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project__logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+
+.project__logo--round {
+  border-radius: 50%;
+  background: #f4efe3;
+}
+
+.project__title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+}
+
+.project__desc {
+  color: var(--ink-muted);
+  line-height: 1.75;
+  margin: 0 0 18px 0;
+  max-width: 70ch;
+}
+
+.project__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+
+.project__facts dt {
+  margin-bottom: 4px;
+}
+
+.project__facts dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+/* --- Practice projects --- */
+.practice {
+  margin-top: 64px;
+}
+
+.practice__label {
+  margin-bottom: 10px;
+}
+
+.practice__intro {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  margin: 0 0 20px 0;
+}
+
+.practice__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.practice__card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.practice__card .project__shot {
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--rule);
+  aspect-ratio: 16 / 9;
+  background: #fff;
+}
+
+.practice__card .project__shot img {
+  object-fit: contain;
+}
+
+.practice__card-body {
+  padding: 22px 24px 26px;
+  flex: 1;
+}
+
+.practice__card--text .practice__card-body {
+  padding: 26px 24px;
+}
+
+.practice__card-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 8px 0 10px 0;
+  color: var(--ink);
+}
+
+.practice__card-text {
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.practice__card-learning {
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin: 10px 0 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 900px) {
+  .project--gharwaas {
+    grid-template-columns: 1fr;
+  }
+  .project--gharwaas {
+    display: flex;
+    flex-direction: column;
+  }
+  .project__facts {
+    grid-template-columns: 1fr;
+  }
+  .practice__grid {
+    grid-template-columns: 1fr;
+  }
+}

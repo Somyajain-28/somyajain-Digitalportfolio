@@ -1,0 +1,44 @@
+.scroll-ticker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  background: rgba(20, 17, 13, 0.7);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.scroll-ticker__track {
+  flex: 1;
+  height: 2px;
+  background: var(--rule);
+  position: relative;
+  margin: 0 var(--gutter);
+}
+
+.scroll-ticker__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ledger), var(--accent));
+  transition: width 80ms linear;
+}
+
+.scroll-ticker__readout {
+  padding-right: var(--gutter);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .scroll-ticker__readout {
+    display: none;
+  }
+  .scroll-ticker__track {
+    margin-right: var(--gutter);
+  }
+}
